@@ -207,7 +207,11 @@ async def entrypoint(ctx: JobContext):
     await asyncio.sleep(3)  # Wait for potential response
     
     # Greeting 2: Ask for language preference
-    await session.say("Before we begin, would you prefer to continue in English, Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, or Bengali?", allow_interruptions=True)
+        # Greeting 2: Ask for language preference
+    if ctx.room.isconnected():
+        await session.say("Before we begin, would you prefer to continue in English, Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, or Bengali?", allow_interruptions=True)
+
+    # await session.say("Before we begin, would you prefer to continue in English, Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, or Bengali?", allow_interruptions=True)
 
     while ctx.room.isconnected():
         await asyncio.sleep(1)
