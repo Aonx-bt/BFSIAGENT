@@ -2,7 +2,8 @@ import { AccessToken } from "livekit-server-sdk";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
-  const room = "bfsi-room";
+  // const room = "bfsi-room";
+  const room = `bfsi-room-${Math.random().toString(36).substring(7)}`;
   const identity = `user-${Math.random().toString(36).substring(7)}`;
 
   const apiKey = process.env.LIVEKIT_API_KEY;
